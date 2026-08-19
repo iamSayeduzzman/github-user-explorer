@@ -1,0 +1,122 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.profile-header {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-4;
+  padding: $space-5;
+  margin-bottom: $space-6;
+
+  @include respond-up(md) {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    padding: $space-6;
+  }
+}
+
+.profile-header__avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: $radius-full;
+  border: 1px solid $color-border;
+  flex-shrink: 0;
+}
+
+.profile-header__body {
+  min-width: 0;
+  width: 100%;
+}
+
+.profile-header__name {
+  font-size: $font-size-xl;
+}
+
+.profile-header__login {
+  color: $color-fg-muted;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-normal;
+  margin-top: $space-1;
+}
+
+.profile-header__bio {
+  margin-top: $space-3;
+  color: $color-fg-default;
+}
+
+.profile-header__stats {
+  display: flex;
+  justify-content: center;
+  gap: $space-5;
+  margin: $space-4 0;
+
+  @include respond-up(md) {
+    justify-content: flex-start;
+  }
+
+  dt {
+    font-size: $font-size-sm;
+    color: $color-fg-muted;
+  }
+
+  dd {
+    margin: 0;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.profile-header__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-4;
+
+  @include respond-up(md) {
+    align-items: flex-start;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    color: $color-fg-muted;
+    font-size: $font-size-base;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: $color-fg-subtle;
+  }
+
+  a {
+    color: $color-accent-fg;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.profile-header__github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-sm;
+  transition: background-color $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    background-color: $color-bg-subtle;
+  }
+}

@@ -1,0 +1,29 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.spinner {
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-6 0;
+  color: $color-fg-muted;
+}
+
+.spinner__circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid $color-border;
+  border-top-color: $color-accent-fg;
+  animation: spin 0.7s linear infinite;
+}
+
+.spinner__label {
+  font-size: $font-size-sm;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

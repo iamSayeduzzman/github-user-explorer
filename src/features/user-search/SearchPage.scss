@@ -1,0 +1,29 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.search-page {
+  max-width: $container-narrow-width;
+  margin: 0 auto;
+  padding-top: $space-6;
+
+  @include respond-up(md) {
+    padding-top: $space-8;
+  }
+}
+
+.search-page__intro {
+  text-align: center;
+  margin-bottom: $space-6;
+
+  h1 {
+    margin-bottom: $space-2;
+  }
+
+  p {
+    color: $color-fg-muted;
+  }
+}
+
+.search-page__status {
+  margin-top: $space-5;
+}

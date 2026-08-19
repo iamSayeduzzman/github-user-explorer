@@ -1,0 +1,55 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.app-header {
+  border-bottom: 1px solid $color-border;
+  background-color: $color-fg-default;
+}
+
+.app-header__inner {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $space-3 $space-4;
+}
+
+.app-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  color: $color-fg-on-emphasis;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-md;
+  border-radius: $radius-sm;
+
+  @include focus-ring;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $space-6 $space-4;
+}
+
+.app-footer {
+  border-top: 1px solid $color-border;
+  padding: $space-5 $space-4;
+  text-align: center;
+  color: $color-fg-muted;
+  font-size: $font-size-sm;
+
+  a {
+    color: $color-accent-fg;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
