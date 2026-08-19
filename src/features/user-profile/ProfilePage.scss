@@ -1,0 +1,19 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.profile-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  margin-bottom: $space-4;
+  color: $color-fg-muted;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-sm;
+
+  @include focus-ring;
+
+  &:hover {
+    color: $color-accent-fg;
+  }
+}

@@ -1,0 +1,27 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.not-found-page {
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-8 0;
+  text-align: center;
+
+  h1 {
+    font-size: $font-size-xxl;
+    color: $color-fg-muted;
+  }
+}
+
+.not-found-page__link {
+  color: $color-accent-fg;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-sm;
+
+  @include focus-ring;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

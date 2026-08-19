@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GitHub Explorer</title>
+    <script type="text/javascript">
+      // Single Page Apps for GitHub Pages
+      // https://github.com/rafgraph/spa-github-pages
+      //
+      // GitHub Pages serves this file for any URL that doesn't match a
+      // real file (e.g. a deep link like /github-user-explorer/user/octocat
+      // hit directly or via refresh). Instead of showing a dead end, it
+      // encodes the intended path into a query string and redirects to
+      // index.html, where the matching script in index.html restores the
+      // real URL via history.replaceState before React Router mounts.
+      //
+      // pathSegmentsToKeep = 1 because this is a project site served from
+      // a repo subpath (/github-user-explorer/), not a custom domain.
+      var pathSegmentsToKeep = 1;
+
+      var l = window.location;
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?/' +
+          l.pathname
+            .slice(1)
+            .split('/')
+            .slice(pathSegmentsToKeep)
+            .join('/')
+            .replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,48 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-4;
+  background-color: $color-danger-subtle;
+  border: 1px solid rgba(209, 36, 47, 0.3);
+  border-radius: $radius-md;
+  color: $color-danger-fg;
+}
+
+.error-message__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.error-message__title {
+  font-weight: $font-weight-semibold;
+}
+
+.error-message__detail {
+  margin-top: $space-1;
+  color: $color-fg-muted;
+  font-size: $font-size-sm;
+}
+
+.error-message__retry {
+  margin-left: auto;
+  align-self: center;
+  flex-shrink: 0;
+  padding: $space-2 $space-3;
+  background-color: $color-bg-canvas;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-fg-default;
+  transition: background-color $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    background-color: $color-bg-subtle;
+  }
+}

@@ -1,0 +1,85 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.repo-card {
+  @include flex-between;
+  gap: $space-3;
+  padding: $space-4;
+  border-bottom: 1px solid $color-border-muted;
+  transition: background-color $transition-fast;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: $color-bg-subtle;
+  }
+}
+
+.repo-card__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.repo-card__name {
+  color: $color-accent-fg;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-md;
+  border-radius: $radius-sm;
+
+  @include focus-ring;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.repo-card__description {
+  margin-top: $space-1;
+  color: $color-fg-muted;
+  font-size: $font-size-base;
+  @include line-clamp(2);
+}
+
+.repo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-4;
+  margin-top: $space-2;
+  font-size: $font-size-sm;
+  color: $color-fg-muted;
+}
+
+.repo-card__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+}
+
+.repo-card__lang-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.repo-card__updated {
+  @include respond-up(sm) {
+    margin-left: auto;
+  }
+}
+
+.repo-card__link-icon {
+  flex-shrink: 0;
+  color: $color-fg-subtle;
+  border-radius: $radius-sm;
+  padding: $space-1;
+
+  @include focus-ring;
+
+  &:hover {
+    color: $color-accent-fg;
+  }
+}
